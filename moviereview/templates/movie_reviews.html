@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Reviews for {{ movie.title }}{% endblock %}
+
+{% block content %}
+<h2>Community Reviews for {{ movie.title }}</h2>
+
+<ul class="review-list">
+  {% for review in reviews %}
+    <li>
+      <h4>{{ review.title }} - <small>by {{ review.user.username }}</small></h4>
+      <p>{{ review.content }}</p>
+      <p>Rating: {{ review.rating }} ★</p>
+      <p>Date: {{ review.created_at }}</p>
+
+      <p>
+       <p>👍 {{ review.like_count }} | 👎 {{ review.dislike_count }}</p>
+
+      </p>
+
+      {% if user.is_authenticated and review.user != user %}
+        <a href="{% url 'react_to_review' review.id 'like' %}">👍 Like</a>
+        <a href="{% url 'react_to_review' review.id 'dislike' %}">👎 Dislike</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <p>No approved reviews yet.</p>
+  {% endfor %}
+</ul>
+{% endblock %}

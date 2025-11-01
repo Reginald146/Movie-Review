@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Review {{ movie.title }}{% endblock %}
+{% block content %}
+<h2>Submit a Review for {{ movie.title }}</h2>
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="Review Title" required>
+  <textarea name="content" placeholder="Write your review..." required></textarea>
+  <label>Rating:</label>
+  <select name="rating" required>
+    <option value="1">★☆☆☆☆</option>
+    <option value="2">★★☆☆☆</option>
+    <option value="3">★★★☆☆</option>
+    <option value="4">★★★★☆</option>
+    <option value="5">★★★★★</option>
+  </select>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}
